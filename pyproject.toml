@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "umap-metal"
+version = "0.1.0"
+description = "UMAP accelerated by Apple MLX on Mac MPS (Metal Performance Shaders)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = ["umap", "dimensionality-reduction", "mlx", "apple-silicon", "mps", "metal", "machine-learning"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+    "mlx>=0.20",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "scikit-learn>=1.2",
+    "numba>=0.57",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "matplotlib", "umap-learn", "pynndescent"]
+
+[project.urls]
+Homepage = "https://github.com/takaho/umap_metal"
+"Bug Tracker" = "https://github.com/takaho/umap_metal/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["umap_metal*"]
